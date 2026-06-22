@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+html, body {
+  background-color: #FAF7F1;
+  color: #1B1A17;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-mono);
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: #D98E2B;
+  color: #FAF7F1;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #1F3A3D;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8B8474;
+}
+
+.rule { border-color: #E4DCC9; }
+
+/*
+  Dot-grid pattern via ::before pseudo-element.
+  Mask lives ONLY on the pseudo-element so text is never clipped.
+  Zero JS, zero layout shift, paints with first CSS frame.
+*/
+.bg-dots {
+  position: relative;
+}
+.bg-dots::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(31, 58, 61, 0.28) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  background-position: -2px -2px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 90%);
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 0%, black 30%, transparent 90%);
+}
+
+/* All direct children of .bg-dots stay above the pseudo-element */
+.bg-dots > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Footer variant: mask fades up from bottom instead */
+.bg-dots-up::before {
+  -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 100%, black 30%, transparent 90%);
+  mask-image: radial-gradient(ellipse 100% 100% at 50% 100%, black 30%, transparent 90%);
+}
+
+.underline-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.2s ease;
+}
+.underline-grow:hover,
+.underline-grow:focus-visible {
+  background-size: 100% 1px;
+}
